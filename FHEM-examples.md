@@ -1,5 +1,7 @@
 To use WeConnect MQTT with FHEM first create a connection
 
+![](images/FHEM-example.png)
+
 # With MQTT Broker:
 ```
 define mymqttbroker MQTT2_CLIENT mymqttbroker:1883
