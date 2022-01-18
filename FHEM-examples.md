@@ -27,8 +27,8 @@ weconnect/0/vehicles/AAABBBCCCDD123456/pictures/statusWithBadge:.* { WriteFile("
 ## Commands
 To use commands, you have to map those to writeable topics:
 ```
-attr MyCar setList climatisation:start,stop weconnect/0/vehicles/WVWZZZ3CZME112096/controls/climatisation $EVTPART1\
-charging:start,stop weconnect/0/vehicles/WVWZZZ3CZME112096/controls/charging $EVTPART1
+attr MyCar setList climatisation:start,stop weconnect/0/vehicles/AAABBBCCCDD123456/controls/climatisation $EVTPART1\
+charging:start,stop weconnect/0/vehicles/AAABBBCCCDD123456/controls/charging $EVTPART1
 ```
 
 ## Status Icon
