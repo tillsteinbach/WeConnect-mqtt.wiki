@@ -20,8 +20,7 @@ attr MyCar room Cars
 Now map the topics you want to use to the MQTT topics: e.g.:
 ```
 attr MyCar readingList weconnect/0/vehicles/AAABBBCCCDD123456/model:.* model\
-weconnect/0/vehicles/AAABBBCCCDD123456/access/accessStatus/overallStatus:.* accessStatus\
-weconnect/0/vehicles/AAABBBCCCDD123456/pictures/statusWithBadge:.* { WriteFile("www/images/carstatus.png",$EVENT);;;;}
+weconnect/0/vehicles/AAABBBCCCDD123456/domains/access/accessStatus/overallStatus:.* accessStatus
 ```
 
 ## Commands
@@ -35,7 +34,7 @@ charging:start,stop weconnect/0/vehicles/AAABBBCCCDD123456/controls/charging $EV
 If you want to also display the cars status add:
 ```
 attr MyCar readingList weconnect/0/vehicles/AAABBBCCCDD123456/model:.* model\
-weconnect/0/vehicles/AAABBBCCCDD123456/access/accessStatus/overallStatus:.* accessStatus\
+weconnect/0/vehicles/AAABBBCCCDD123456/domains/access/accessStatus/overallStatus:.* accessStatus\
 weconnect/0/vehicles/AAABBBCCCDD123456/pictures/statusWithBadge:.* { WriteFile("www/images/carstatus.png",$EVENT);;;;}
 attr MyCar devStateIcon { '<img src="fhem/images/carstatus.png" style="max-width:256px;; max-height:256px;;">' }
 ```
