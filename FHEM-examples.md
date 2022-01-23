@@ -13,30 +13,31 @@ afterwards set the password
 ```
 define MyCar MQTT2_DEVICE
 attr MyCar IODev mymqttbroker
+attr MyCar devicetopic weconnect/0/vehicles/AAABBBCCCDD123456
 attr MyCar icon car
 attr MyCar room Cars
 ```
 ## Readings
 Now map the topics you want to use to the MQTT topics: e.g.:
 ```
-attr MyCar readingList weconnect/0/vehicles/AAABBBCCCDD123456/model:.* model\
-weconnect/0/vehicles/AAABBBCCCDD123456/domains/access/accessStatus/overallStatus:.* accessStatus
+attr MyCar readingList $DEVICETOPIC/model:.* model\
+$DEVICETOPIC/domains/access/accessStatus/overallStatus:.* accessStatus
 ```
 
 ## Commands
 To use commands, you have to map those to writeable topics:
 ```
-attr MyCar setList climatisation:start,stop weconnect/0/vehicles/AAABBBCCCDD123456/controls/climatisation $EVTPART1\
-charging:start,stop weconnect/0/vehicles/AAABBBCCCDD123456/controls/charging $EVTPART1
+attr MyCar setList climatisation:start,stop $DEVICETOPIC/controls/climatisation $EVTPART1\
+charging:start,stop $DEVICETOPIC/controls/charging $EVTPART1
 ```
 
 ## Status Icon
 If you want to also display the cars status add:
 ```
-attr MyCar readingList weconnect/0/vehicles/AAABBBCCCDD123456/model:.* model\
-weconnect/0/vehicles/AAABBBCCCDD123456/domains/access/accessStatus/overallStatus:.* accessStatus\
-weconnect/0/vehicles/AAABBBCCCDD123456/pictures/statusWithBadge:.* { WriteFile("www/images/carstatus.png",$EVENT);;;;}
-attr MyCar devStateIcon { '<img src="fhem/images/carstatus.png" style="max-width:256px;; max-height:256px;;">' }
+attr MyCar readingList $DEVICETOPIC/model:.* model\
+$DEVICETOPIC/domains/access/accessStatus/overallStatus:.* accessStatus\
+$DEVICETOPIC/pictures/statusWithBadge:.* { WriteFile("www/images/$NAME-status-badge.png",$EVENT);;;;}
+attr MyCar devStateIcon { '<img src="fhem/images/' . $name . '-status-badge.png" style="max-width:256px;; max-height:256px;;">' }
 ```
 
 
