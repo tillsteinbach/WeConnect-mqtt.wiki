@@ -59,7 +59,18 @@ $DEVICETOPIC/pictures/statusWithBadge:.* { WriteFile("www/images/$NAME-status-ba
 attr MyCar devStateIcon { '<img src="fhem/images/' . $name . '-status-badge.png" style="max-width:256px;; max-height:256px;;">' }
 ```
 
-
+## Chargers
+For chargers you can use a definition like:
+```
+define Kattjahren MQTT2_DEVICE
+setuuid Kattjahren 61eec384-f33f-0ed0-2b0a-8e1b3823a664edf9
+attr Kattjahren IODev mosquitto
+attr Kattjahren devicetopic weconnect/0/chargingStations/699511dd-023e-46fb-945a-a3fd74b67ce8
+attr Kattjahren icon hue_filled_plug
+attr Kattjahren readingList $DEVICETOPIC/([a-zA-Z]+):.* { $TOPIC =~ m,/([a-zA-Z]+)$,;; { "${1}"=>$EVENT }}\
+$DEVICETOPIC/chargingSpots/([0-9]+)/([0-9a-zA-Z_]+):.* { $TOPIC =~ m,chargingSpots/([0-9]+)/([0-9a-zA-Z]+),;; { "spot${1}_${2}"=>$EVENT }}
+attr Kattjahren room Chargers
+```
 
 
 
