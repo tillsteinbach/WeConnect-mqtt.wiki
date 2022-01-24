@@ -71,6 +71,6 @@ attr Kattjahren readingList $DEVICETOPIC/([a-zA-Z]+):.* { $TOPIC =~ m,/([a-zA-Z]
 $DEVICETOPIC/chargingSpots/([0-9]+)/([0-9a-zA-Z_]+):.* { $TOPIC =~ m,chargingSpots/([0-9]+)/([0-9a-zA-Z]+),;; { "spot${1}_${2}"=>$EVENT }}
 attr Kattjahren room Chargers
 ```
-
+Remember that you need to set e.g. `--chargingLocation 50.123456 10.123456 --chargingLocationRadius=500` to receive chargers in the output
 
 
