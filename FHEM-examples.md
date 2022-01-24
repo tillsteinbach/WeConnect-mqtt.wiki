@@ -37,8 +37,16 @@ $DEVICETOPIC/pictures/statusWithBadge:.* { WriteFile("www/images/$NAME-status-ba
 ## Commands
 To use commands, you have to map those to writeable topics:
 ```
-attr MyCar setList climatisation:start,stop $DEVICETOPIC/controls/climatisation $EVTPART1\
-charging:start,stop $DEVICETOPIC/controls/charging $EVTPART1
+attr MyCar setList climatisation:start,stop $DEVICETOPIC/controls/climatisation_writetopic $EVTPART1\
+charging:start,stop $DEVICETOPIC/controls/charging_writetopic $EVTPART1\
+maxChargeCurrentAC_current:maximum,reduced $DEVICETOPIC/domains/charging/chargingSettings/maxChargeCurrentAC_writetopic $EVTPART1\
+autoUnlockPlugWhenCharged:true,false $DEVICETOPIC/domains/charging/chargingSettings/autoUnlockPlugWhenCharged_writetopic $EVTPART1\
+targetSOC:slider,0,10,100 $DEVICETOPIC/domains/charging/chargingSettings/targetSOC_pct_writetopic $EVTPART1\
+climatisationWithoutExternalPower:true,false $DEVICETOPIC/domains/climatisation/climatisationSettings/climatisationWithoutExternalPower_writetopic $EVTPART1\
+climatizationAtUnlock:true,false $DEVICETOPIC/domains/climatisation/climatisationSettings/climatizationAtUnlock_writetopic $EVTPART1\
+windowHeatingEnabled:true,false $DEVICETOPIC/domains/climatisation/climatisationSettings/windowHeatingEnabled_writetopic $EVTPART1\
+zoneFrontLeftEnabled:true,false $DEVICETOPIC/domains/climatisation/climatisationSettings/zoneFrontLeftEnabled_writetopic $EVTPART1\
+zoneFrontRightEnabled:true,false $DEVICETOPIC/domains/climatisation/climatisationSettings/zoneFrontRightEnabled_writetopic $EVTPART1\
 ```
 
 ## Status Icon
